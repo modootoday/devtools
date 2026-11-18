@@ -1,5 +1,5 @@
 {
-  "name": "@modootoday/devtools-public-workspace",
+  "name": "@modootoday/devtools-workspace",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -20,7 +20,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/modootoday/devtools-public.git"
+    "url": "git+https://github.com/modootoday/devtools.git"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260707.2"

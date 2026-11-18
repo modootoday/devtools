@@ -57,14 +57,14 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/modootoday/devtools-public.git",
+    "url": "git+https://github.com/modootoday/devtools.git",
     "directory": "packages/doc-lifecycle"
   },
   "engines": {
     "node": ">=22.14.0"
   },
-  "homepage": "https://github.com/modootoday/devtools-public/tree/main/packages/doc-lifecycle#readme",
+  "homepage": "https://github.com/modootoday/devtools/tree/main/packages/doc-lifecycle#readme",
   "bugs": {
-    "url": "https://github.com/modootoday/devtools-public/issues"
+    "url": "https://github.com/modootoday/devtools/issues"
   }
 }

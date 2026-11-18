@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "family": "devtools-public",
-  "repository": "modootoday/devtools-public",
+  "family": "devtools",
+  "repository": "modootoday/devtools",
   "npmOrg": "modootoday",
   "registry": "https://registry.npmjs.org/",
   "access": "public",
@@ -9,5 +9,5 @@
   "versions": {
     "@modootoday/devtools-doc-lifecycle": "0.5.2"
   },
-  "sourceAuthority": "modootoday/devtools-public"
+  "sourceAuthority": "modootoday/devtools"
 }

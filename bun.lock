@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@modootoday/devtools-public-workspace",
+      "name": "@modootoday/devtools-workspace",
       "devDependencies": {
         "@typescript/native-preview": "7.0.0-dev.20260707.2",
       },

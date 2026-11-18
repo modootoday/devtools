@@ -1,4 +1,4 @@
-# devtools-public
+# devtools
 
 Developer tools from modootoday, published under the MIT license.
 
