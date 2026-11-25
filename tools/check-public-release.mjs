@@ -19,6 +19,19 @@ async function isPublic(name) {
   return res.status === 200;
 }
 
+// npm pack --json prints an array through npm 11 and an object keyed by package name from
+// npm 12; lifecycle output may precede either.
+function packedEntry(output) {
+  const start = output.search(/^[[{]/m);
+  if (start === -1) throw new Error("npm pack --json printed no JSON");
+  const parsed = JSON.parse(output.slice(start));
+  const entries = Array.isArray(parsed) ? parsed : Object.values(parsed);
+  if (entries.length !== 1 || !Array.isArray(entries[0]?.files)) {
+    throw new Error(`npm pack --json printed ${entries.length} entries, expected one`);
+  }
+  return entries[0];
+}
+
 for (const dir of packages) {
   const at = join(root, "packages", dir);
   const pkg = JSON.parse(readFileSync(join(at, "package.json"), "utf8"));
@@ -26,9 +39,9 @@ for (const dir of packages) {
   if (pkg.license !== "MIT") problems.push(`${label}: license is ${pkg.license}, not MIT`);
   if (pkg.publishConfig?.access !== "public") problems.push(`${label}: publishConfig.access is not public`);
   if (!existsSync(join(at, "LICENSE"))) problems.push(`${label}: no LICENSE file in the package`);
-  const packed = JSON.parse(
+  const packed = packedEntry(
     execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: at, encoding: "utf8" }),
-  )[0];
+  );
   const maps = packed.files.filter((f) => f.path.endsWith(".map"));
   if (maps.length > 0) problems.push(`${label}: tarball ships ${maps.length} source map(s)`);
   if (!packed.files.some((f) => f.path === "LICENSE")) problems.push(`${label}: tarball lacks LICENSE`);
